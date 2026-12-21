@@ -20,17 +20,18 @@
 // the concept of complement. a + b = c,  complement b = c - a (target -
 // nums[i])
 
+// pass2
 class Solution {
 public:
-  vector<int> twoSum(vector<int> &nums, int target) {
-    unordered_map<int, int> mp;
-    for (int i = 0; i < nums.size(); i++) {
-      int complement = target - nums[i];
-      if (mp.contains(complement)) {
-        return {mp[complement], i};
-      }
-      mp[nums[i]] = i;
+    vector<int> twoSum(vector<int>& nums, int target) {
+        unordered_map<int, int> mp;
+        for (int i = 0; i < nums.size(); i++) {
+            int complement = target - nums[i];
+            if (mp.contains(complement)) {
+                return {mp[complement], i};
+            }
+            mp[nums[i]] = i;   // insert AFTER checking cuz - dry run {3, 3} and target = 6 with inserting before checking, you'll get to know
+        }
+        return {};
     }
-    return {};
-  }
 };
