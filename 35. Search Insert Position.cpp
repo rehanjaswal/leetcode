@@ -5,9 +5,9 @@ public:
         while (low <= high) {
             int mid = low + (high - low) / 2;
             if (nums[mid] == target) return mid;
-            else if (nums[mid] > target) high = mid - 1; // search on the left
+            else if (nums[mid] > target) high = mid - 1;
             else low = mid + 1;
         }
-        return low;  // if target isn't found in the given array, variable "low" points to the index where it would've been present if it were inserted in order
+        return low;
     }
 };
